@@ -139,3 +139,5 @@ Start **both** servers: Django on port 8000 and `npm run dev` on port 5173. Do n
 ## Placeholder assets
 
 See `frontend/public/assets/README.md`. They are vector placeholders drawn by a script, so replace them with your own artwork (same file names) before submitting.
+
+Video links - https://youtu.be/9l5SSCoESTo
