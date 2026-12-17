@@ -1,12 +1,19 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import api, { tokens } from "../api/client.js";
+import { setCurrency } from "../utils/format.js";
 
 const AuthContext = createContext(null);
 export const useAuth = () => useContext(AuthContext);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
+  const [user, setUserState] = useState(null);
   const [loading, setLoading] = useState(Boolean(tokens.access));
+
+  // Keep the money formatter in sync with the user's chosen currency.
+  const setUser = (next) => {
+    setCurrency(next?.currency);
+    setUserState(next);
+  };
 
   useEffect(() => {
     if (!tokens.access) return;
@@ -34,7 +41,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, setUser, loading, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );

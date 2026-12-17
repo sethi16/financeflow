@@ -10,6 +10,7 @@ export default {
         line: "#DDE4E7",
         income: "#1B8A6B",
         expense: "#C2410C",
+        warn: "#B7791F",
       },
     },
   },

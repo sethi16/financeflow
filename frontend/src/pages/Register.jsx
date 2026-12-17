@@ -28,27 +28,30 @@ export default function Register() {
   });
 
   return (
-    <form onSubmit={handleSubmit} className="panel mx-auto mt-10 max-w-sm space-y-4">
-      <h1 className="text-xl font-extrabold">Create your account</h1>
-      {error && <p className="error" role="alert">{error}</p>}
-      <div>
-        <label className="label" htmlFor="username">Username</label>
-        <input id="username" className="field" {...bind("username")} />
-      </div>
-      <div>
-        <label className="label" htmlFor="email">Email</label>
-        <input id="email" type="email" className="field" {...bind("email")} />
-      </div>
-      <div>
-        <label className="label" htmlFor="password">Password (at least 8 characters)</label>
-        <input id="password" type="password" className="field" {...bind("password")} />
-      </div>
-      <div>
-        <label className="label" htmlFor="confirm">Confirm password</label>
-        <input id="confirm" type="password" className="field" {...bind("confirm")} />
-      </div>
-      <button className="btn w-full">Sign up</button>
-      <p className="text-sm">Already registered? <Link className="font-semibold underline" to="/login">Log in</Link></p>
-    </form>
+    <div className="mx-auto mt-6 grid max-w-3xl items-center gap-8 md:grid-cols-2">
+      <img src="/assets/hero-dashboard.svg" alt="" className="hidden w-full md:block" />
+      <form onSubmit={handleSubmit} className="panel space-y-4">
+        <h1 className="text-xl font-extrabold">Create your account</h1>
+        {error && <p className="error" role="alert">{error}</p>}
+        <div>
+          <label className="label" htmlFor="username">Username (3 to 30 characters)</label>
+          <input id="username" className="field" minLength={3} maxLength={30} {...bind("username")} />
+        </div>
+        <div>
+          <label className="label" htmlFor="email">Email</label>
+          <input id="email" type="email" className="field" {...bind("email")} />
+        </div>
+        <div>
+          <label className="label" htmlFor="password">Password (at least 8 characters)</label>
+          <input id="password" type="password" className="field" minLength={8} {...bind("password")} />
+        </div>
+        <div>
+          <label className="label" htmlFor="confirm">Confirm password</label>
+          <input id="confirm" type="password" className="field" {...bind("confirm")} />
+        </div>
+        <button className="btn w-full">Sign up</button>
+        <p className="text-sm">Already registered? <Link className="font-semibold underline" to="/login">Log in</Link></p>
+      </form>
+    </div>
   );
 }

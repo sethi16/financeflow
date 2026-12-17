@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import api, { errorMessage } from "../api/client.js";
 import BudgetCard from "../components/BudgetCard.jsx";
+import EmptyState from "../components/EmptyState.jsx";
 import { currentMonthValue } from "../utils/format.js";
 
 export default function Budgets() {
@@ -18,18 +19,13 @@ export default function Budgets() {
       setError(errorMessage(err));
     }
   }, []);
-
   useEffect(() => { load(); }, [load]);
 
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
     try {
-      await api.post("/budgets/", {
-        category: form.category,
-        month: `${form.month}-01`,
-        limit_amount: form.limit_amount,
-      });
+      await api.post("/budgets/", { category: form.category, month: `${form.month}-01`, limit_amount: form.limit_amount });
       setForm({ ...form, limit_amount: "" });
       load();
     } catch (err) {
@@ -39,8 +35,7 @@ export default function Budgets() {
 
   async function remove(b) {
     if (!window.confirm("Delete this budget?")) return;
-    await api.delete(`/budgets/${b.id}/`);
-    load();
+    try { await api.delete(`/budgets/${b.id}/`); load(); } catch (err) { setError(errorMessage(err)); }
   }
 
   return (
@@ -63,16 +58,15 @@ export default function Budgets() {
                  onChange={(e) => setForm({ ...form, month: e.target.value })} />
         </div>
         <div>
-          <label className="label" htmlFor="b-limit">Monthly limit (EUR)</label>
-          <input id="b-limit" type="number" step="0.01" min="0" className="field" required
-                 value={form.limit_amount}
+          <label className="label" htmlFor="b-limit">Monthly limit</label>
+          <input id="b-limit" type="number" step="0.01" min="0.01" className="field" required value={form.limit_amount}
                  onChange={(e) => setForm({ ...form, limit_amount: e.target.value })} />
         </div>
         <button className="btn">Set budget</button>
       </form>
 
       {budgets.length === 0 ? (
-        <p className="panel text-sm">No budgets yet. Set a monthly limit to track your spending.</p>
+        <EmptyState image="budgets" title="No budgets yet" text="Set a monthly limit for a category and watch the bar fill as you spend." />
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {budgets.map((b) => <BudgetCard key={b.id} budget={b} onDelete={remove} />)}

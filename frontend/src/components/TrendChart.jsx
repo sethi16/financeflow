@@ -2,9 +2,6 @@ import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAx
 import { formatMoney } from "../utils/format.js";
 
 export default function TrendChart({ data }) {
-  if (!data.length) {
-    return <p className="text-sm">Your monthly income and expenses will appear here.</p>;
-  }
   return (
     <ResponsiveContainer width="100%" height={260}>
       <BarChart data={data}>
