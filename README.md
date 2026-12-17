@@ -20,7 +20,7 @@ financeflow/
 ├── database/setup.sql
 ├── tools/generate_placeholders.py      regenerates the placeholder assets
 ├── backend/
-│   ├── manage.py, requirements.txt, .env.example
+│   ├── manage.py, requirements.txt, .env
 │   ├── config/                         settings (CORS, throttling), urls
 │   ├── accounts/                       users: register, login, profile, password
 │   │   └── models.py                   Profile
